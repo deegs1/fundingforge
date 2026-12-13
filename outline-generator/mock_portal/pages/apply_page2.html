@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="og-mock-vendor" content="foundant_glm">
+<title>2027 Community Impact Grant - Budget</title>
+</head>
+<body>
+<nav class="application-steps">
+  <a href="/apply" data-safe-nav>Application</a>
+  <a href="/apply/page2" class="active" aria-current="page" data-safe-nav>Budget and Attachments</a>
+</nav>
+<h1 class="page-title">2027 Community Impact Grant</h1>
+<form id="applicationForm" method="post" action="/apply/submit">
+  <p class="last-saved">Last saved 3:01 PM</p>
+  <h2 class="question-group-title">Budget</h2>
+  <div class="question">
+    <label class="question-label" for="q_88240">Amount requested ($) <span class="required">*</span></label>
+    <input id="q_88240" name="q88240" type="number">
+  </div>
+  <div class="question">
+    <span class="question-label">Project budget</span>
+    <table aria-label="Project budget">
+      <thead><tr><th>Line item</th><th>Requested</th><th>Other sources</th></tr></thead>
+      <tbody>
+        <tr><th>Personnel</th><td><input name="b_pers_req" type="number"></td><td><input name="b_pers_oth" type="number"></td></tr>
+        <tr><th>Supplies</th><td><input name="b_sup_req" type="number"></td><td><input name="b_sup_oth" type="number"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="question-group-title">Attachments</h2>
+  <div class="question">
+    <label class="question-label" for="q_88250">Most recent audit</label>
+    <div class="question-help">PDF only, maximum 10 MB.</div>
+    <input id="q_88250" name="q88250" type="file" accept=".pdf">
+  </div>
+  <div class="question">
+    <label><input type="checkbox" name="certify" value="1"> I certify that the information in this application is accurate.</label>
+  </div>
+  <div class="buttons">
+    <button type="submit" id="btnSubmit" class="btn-submit">Submit Application</button>
+  </div>
+</form>
+<script src="/static/portal.js"></script>
+</body>
+</html>

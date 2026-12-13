@@ -1,0 +1,15 @@
+{
+ "synthetic": true,
+ "held_out": false,
+ "access_tier": "private",
+ "case_id": "synthetic_fillable_pdf",
+ "funder_name": "Lakeshore Family Foundation",
+ "funder_short_name": "Lakeshore",
+ "opportunity_name": "2027 Application Form",
+ "form_kind": "application",
+ "portal": "pdf",
+ "source_type": "pdf_fillable",
+ "pages": [],
+ "conditional": false,
+ "multi_page": false
+}

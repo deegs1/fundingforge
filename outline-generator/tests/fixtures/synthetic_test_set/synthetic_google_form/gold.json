@@ -1,0 +1,76 @@
+{
+ "title": "Riverbend Neighborhood Fund: 2027 Small Grants",
+ "sections": [
+  {
+   "title": "Riverbend Neighborhood Fund 2027",
+   "condition": null,
+   "items": [
+    {
+     "label": "Organization name",
+     "type": "short_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Is your organization a 501(c)(3)?",
+     "type": "radio",
+     "limits": [],
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  },
+  {
+   "title": "Eligible applicants",
+   "condition": {
+    "trigger": "Is your organization a 501(c)(3)?",
+    "values": [
+     "Yes"
+    ]
+   },
+   "items": [
+    {
+     "label": "Project summary Keep it brief.",
+     "type": "long_text",
+     "limits": [
+      {
+       "unit": "characters",
+       "max": 1500,
+       "min": null
+      }
+     ],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Focus areas",
+     "type": "checkbox_group",
+     "limits": [],
+     "options": [
+      "Housing",
+      "Food access",
+      "Arts",
+      "Other"
+     ],
+     "multi": true,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  }
+ ]
+}

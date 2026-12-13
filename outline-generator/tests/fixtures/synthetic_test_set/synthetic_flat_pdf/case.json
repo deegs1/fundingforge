@@ -1,0 +1,15 @@
+{
+ "synthetic": true,
+ "held_out": false,
+ "access_tier": "private",
+ "case_id": "synthetic_flat_pdf",
+ "funder_name": "Oak Hollow Trust",
+ "funder_short_name": "OakHollow",
+ "opportunity_name": "2027 Letter of Inquiry",
+ "form_kind": "loi",
+ "portal": "pdf",
+ "source_type": "pdf_flat",
+ "pages": [],
+ "conditional": false,
+ "multi_page": false
+}

@@ -1,0 +1,22 @@
+{
+ "synthetic": true,
+ "held_out": false,
+ "access_tier": "private",
+ "case_id": "synthetic_google_form",
+ "funder_name": "Riverbend Neighborhood Fund",
+ "funder_short_name": "Riverbend",
+ "opportunity_name": "2027 Small Grants",
+ "form_kind": "application",
+ "portal": "google_forms",
+ "source_type": "portal_dom",
+ "url": "https://docs.google.com/forms/d/e/synthetic-form-id/viewform",
+ "pages": [
+  {
+   "page_id": "p1",
+   "title": "Riverbend Neighborhood Fund 2027",
+   "file": "form.html"
+  }
+ ],
+ "conditional": true,
+ "multi_page": false
+}

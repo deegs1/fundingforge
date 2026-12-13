@@ -1,0 +1,47 @@
+{
+ "title": "Oak Hollow Trust: 2027 Letter of Inquiry",
+ "sections": [
+  {
+   "title": "Letter of Inquiry",
+   "condition": null,
+   "items": [
+    {
+     "label": "Describe your organization's mission and history.",
+     "type": "long_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "What problem will the proposed project address?",
+     "type": "long_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  },
+  {
+   "title": "Contact",
+   "condition": null,
+   "items": [
+    {
+     "label": "Executive Director name",
+     "type": "short_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  }
+ ]
+}

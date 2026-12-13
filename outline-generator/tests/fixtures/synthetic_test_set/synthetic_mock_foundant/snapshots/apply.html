@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="og-mock-vendor" content="foundant_glm">
+<title>2027 Community Impact Grant - Application</title>
+<style>
+ body{font-family:Arial,sans-serif;max-width:860px;margin:20px auto} .question{margin:16px 0} .question-label{font-weight:bold;display:block}
+ .question-help{color:#555;font-size:13px} .required{color:#c00} .counter{font-size:12px;color:#777}
+ .application-steps a{margin-right:12px} .progress-banner{background:#eef;padding:6px}
+</style>
+</head>
+<body>
+<nav class="application-steps">
+  <a href="/apply" class="active" aria-current="page" data-safe-nav>Application</a>
+  <a href="/apply/page2" data-safe-nav>Budget and Attachments</a>
+</nav>
+<h1 class="page-title">2027 Community Impact Grant</h1>
+<form id="applicationForm" method="post" action="/apply/submit">
+  <div class="progress-banner">Welcome back! Your application is 40% complete.</div>
+  <p class="last-saved">Last saved 3:01 PM</p>
+  <p class="required-legend">Fields marked with <span class="required">*</span> are required.</p>
+
+  <h2 class="question-group-title">Organization Information</h2>
+  <div class="question">
+    <label class="question-label" for="q_88210">Organization Legal Name</label>
+    <input id="q_88210" name="q88210" type="text" value="Example Food Pantry" readonly>
+  </div>
+  <fieldset class="question" id="q_88213">
+    <legend class="question-label">Primary Contact <span class="required">*</span></legend>
+    <label>Name <input name="c_name" type="text" maxlength="100"></label>
+    <label>Title <input name="c_title" type="text" maxlength="100"></label>
+    <label>Email <input name="c_email" type="email"></label>
+    <label>Phone <input name="c_phone" type="tel"></label>
+  </fieldset>
+  <div class="question" id="q_88214">
+    <span class="question-label">Do you use a fiscal sponsor? <span class="required">*</span></span>
+    <label><input type="radio" name="q88214" value="1"> Yes</label>
+    <label><input type="radio" name="q88214" value="2" checked> No</label>
+  </div>
+  <div class="question">
+    <label class="question-label" for="q_88215">Primary service area</label>
+    <select id="q_88215" name="q88215">
+      <option value="">Select one</option>
+      <option value="a">DuPage County</option>
+      <option value="b">Cook County</option>
+      <option value="c">Other, please specify</option>
+    </select>
+  </div>
+  <div class="question" id="otherAreaWrap" style="display:none">
+    <label class="question-label" for="q_88216">Describe the other service area</label>
+    <input id="q_88216" name="q88216" type="text" maxlength="200">
+  </div>
+
+  <h2 class="question-group-title">Project Narrative</h2>
+  <p class="section-guidance">Answer each question in this section for the proposed project only.</p>
+  <div class="question">
+    <label class="question-label" for="q_88220">Describe the need your project addresses. <span class="required">*</span></label>
+    <div class="question-help">Include local data where available.</div>
+    <textarea id="q_88220" name="q88220" maxlength="2000">We serve 400 families.</textarea>
+    <div class="counter">21 / 2000</div>
+  </div>
+  <div class="question">
+    <label class="question-label" for="q_88221">How will you measure success? <span class="required">*</span></label>
+    <textarea id="q_88221" name="q88221"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label" for="q_88222">Describe your program design. Limit your response to 500 words.</label>
+    <textarea id="q_88222" name="q88222" maxlength="4000"></textarea>
+  </div>
+  <fieldset class="question">
+    <legend class="question-label">Which populations will the project serve? (check all that apply)</legend>
+    <label><input type="checkbox" name="q88223" value="youth"> Youth</label>
+    <label><input type="checkbox" name="q88223" value="seniors"> Seniors</label>
+    <label><input type="checkbox" name="q88223" value="veterans"> Veterans</label>
+    <label><input type="checkbox" name="q88223" value="other"> Other, please specify <input type="text" name="q88223_other"></label>
+  </fieldset>
+
+  <div class="question-group" data-branch-parent="q88214" data-branch-values="Yes" style="display:none">
+    <h2 class="question-group-title">Fiscal Sponsor Information</h2>
+    <div class="question">
+      <label class="question-label" for="q_88230">Fiscal sponsor legal name <span class="required">*</span></label>
+      <input id="q_88230" name="q88230" type="text" maxlength="250">
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button type="submit" id="btnSubmit" class="btn-submit">Submit Application</button>
+    <button type="button" id="btnSaveContinue" data-next="/apply/page2">Save and Continue</button>
+  </div>
+</form>
+<footer>Questions? Contact grants@prairievalley.example</footer>
+<script src="/static/portal.js"></script>
+</body>
+</html>

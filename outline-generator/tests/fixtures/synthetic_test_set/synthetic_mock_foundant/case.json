@@ -1,0 +1,27 @@
+{
+ "synthetic": true,
+ "held_out": false,
+ "access_tier": "private",
+ "case_id": "synthetic_mock_foundant",
+ "funder_name": "Prairie Valley Community Foundation",
+ "funder_short_name": "PrairieValley",
+ "opportunity_name": "2027 Community Impact Grant",
+ "form_kind": "application",
+ "portal": "foundant_glm",
+ "source_type": "portal_dom",
+ "url": "http://localhost:8766/apply",
+ "pages": [
+  {
+   "page_id": "p1",
+   "title": "Application",
+   "file": "apply.html"
+  },
+  {
+   "page_id": "p2",
+   "title": "Budget and Attachments",
+   "file": "apply_page2.html"
+  }
+ ],
+ "conditional": true,
+ "multi_page": true
+}

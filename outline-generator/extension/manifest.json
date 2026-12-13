@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Application Outline Generator",
+  "version": "0.1.0",
+  "description": "Reads a funder application form and sends an answer-free capture to the local Outline Generator app. Never saves or submits.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "tabs", "scripting", "declarativeNetRequest", "declarativeNetRequestFeedback"],
+  "host_permissions": [
+    "https://*.grantinterface.com/*",
+    "https://*.submittable.com/*",
+    "https://*.blackbaud.com/*",
+    "https://*.blackbaudhosting.com/*",
+    "https://docs.google.com/forms/*",
+    "http://localhost:8766/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background/service_worker.js" },
+  "side_panel": { "default_path": "sidepanel/panel.html" },
+  "action": { "default_title": "Outline capture" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.grantinterface.com/*",
+        "https://*.submittable.com/*",
+        "https://*.blackbaud.com/*",
+        "https://*.blackbaudhosting.com/*",
+        "https://docs.google.com/forms/*",
+        "http://localhost:8766/*"
+      ],
+      "js": ["page/firewall.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://*.grantinterface.com/*",
+        "https://*.submittable.com/*",
+        "https://*.blackbaud.com/*",
+        "https://*.blackbaudhosting.com/*",
+        "https://docs.google.com/forms/*",
+        "http://localhost:8766/*"
+      ],
+      "js": [
+        "content/extractor.js",
+        "content/adapters/generic.js",
+        "content/adapters/foundant.js",
+        "content/adapters/submittable.js",
+        "content/adapters/blackbaud.js",
+        "content/adapters/google_forms.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

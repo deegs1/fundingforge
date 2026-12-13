@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outline capture</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>Outline capture</h1>
+    <p id="detected" class="muted">Looking at this page...</p>
+  </header>
+
+  <section id="pairing" hidden>
+    <p>Pair with the local app once. Open <a href="#" data-open="/">the local app</a> and copy the pairing code shown there.</p>
+    <label>Pairing code <input id="token" autocomplete="off"></label>
+    <button id="pairBtn">Pair</button>
+  </section>
+
+  <section id="setup" hidden>
+    <label>Funder name <input id="funder_name"></label>
+    <label>Short name for the file (letters and digits) <input id="funder_short_name" pattern="[A-Za-z0-9]+"></label>
+    <label>Form type
+      <select id="form_kind">
+        <option value="application">Application</option>
+        <option value="loi">LOI</option>
+        <option value="report">Report</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <label>Opportunity name <input id="opportunity_name"></label>
+    <label>Applicant organization (whose login is in use)
+      <select id="account_holder_org"></select>
+    </label>
+    <details><summary>Edit organization list</summary>
+      <textarea id="orgs" rows="4" placeholder="One organization per line"></textarea>
+      <button id="saveOrgs" class="secondary">Save list</button>
+    </details>
+    <label>Access tier
+      <select id="access_tier">
+        <option value="private" selected>Private</option>
+        <option value="public">Public</option>
+        <option value="never_share">Never share</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="invite_only"> Is this invite-only?</label>
+    <p id="viewHint" class="hint" hidden></p>
+    <button id="captureBtn" class="primary">Capture</button>
+    <hr>
+    <button id="snapshotBtn" class="secondary">Save snapshot (for testing)</button>
+  </section>
+
+  <section id="capture" hidden>
+    <p id="status" class="status"></p>
+    <ol id="pages"></ol>
+    <button id="capturePageBtn" class="secondary">Capture this page</button>
+    <details id="advanced">
+      <summary>Find triggers (advanced)</summary>
+      <p class="hint">Changes radio buttons and dropdowns on this page one at a time to see which answers reveal hidden questions, then puts every answer back. Saving stays blocked. It never types, never clicks buttons, and never touches signature or certification fields.</p>
+      <button id="probeBtn" class="secondary">Run trigger finder</button>
+    </details>
+    <div id="navChoice" hidden>
+      <p class="warn">This portal only moves to the next page through a button that saves. Choose:</p>
+      <label class="check"><input type="radio" name="navc" value="print_view"> Capture the remaining pages from a print or question list view</label>
+      <label class="check"><input type="radio" name="navc" value="manual_after_capture"> Move through the pages myself after capture, with saving allowed</label>
+    </div>
+    <button id="finishBtn" class="primary">Finish</button>
+    <button id="cancelBtn" class="link">Cancel capture</button>
+  </section>
+
+  <section id="result" hidden>
+    <p id="resultLine" class="result"></p>
+    <p id="unchanged"></p>
+    <button id="openWord" class="primary">Open Word file</button>
+    <button id="openReport" class="secondary">Open capture report</button>
+    <button id="openLibrary" class="secondary">Show in library</button>
+    <button id="newCapture" class="link">New capture</button>
+  </section>
+
+  <p id="error" class="error" hidden></p>
+  <script src="panel.js"></script>
+</body>
+</html>

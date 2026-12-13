@@ -1,0 +1,67 @@
+{
+ "title": "Lakeshore Family Foundation: 2027 Application Form",
+ "sections": [
+  {
+   "title": "Applicant Information",
+   "condition": null,
+   "items": [
+    {
+     "label": "Organization legal name",
+     "type": "short_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Annual operating budget ($)",
+     "type": "currency",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  },
+  {
+   "title": "Proposal",
+   "condition": null,
+   "items": [
+    {
+     "label": "Statement of need",
+     "type": "long_text",
+     "limits": [
+      {
+       "unit": "characters",
+       "max": 2500,
+       "min": null
+      }
+     ],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Type of request",
+     "type": "dropdown",
+     "limits": [],
+     "options": [
+      "General operating",
+      "Program",
+      "Capital"
+     ],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  }
+ ]
+}

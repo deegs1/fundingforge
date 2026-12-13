@@ -1,0 +1,1113 @@
+{
+  "$defs": {
+    "CensusEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "selector": {
+          "title": "Selector",
+          "type": "string"
+        },
+        "page_id": {
+          "title": "Page Id",
+          "type": "string"
+        },
+        "maps_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maps To"
+        }
+      },
+      "required": [
+        "selector",
+        "page_id"
+      ],
+      "title": "CensusEntry",
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "warn",
+            "fail"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "result",
+        "detail"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "depends_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Depends On"
+        },
+        "operator": {
+          "default": "equals",
+          "enum": [
+            "equals",
+            "any_of",
+            "not_equals",
+            "is_checked"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "form_definition",
+            "hidden_dom_rule",
+            "full_view",
+            "probe",
+            "label_text"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "evidence"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "DomRef": {
+      "additionalProperties": false,
+      "properties": {
+        "page_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Id"
+        },
+        "selector": {
+          "title": "Selector",
+          "type": "string"
+        },
+        "attrs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attrs",
+          "type": "object"
+        }
+      },
+      "required": [
+        "selector"
+      ],
+      "title": "DomRef",
+      "type": "object"
+    },
+    "EditorialDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "omitted",
+            "moved",
+            "expanded",
+            "merged",
+            "relabeled",
+            "marked_conditional",
+            "missing_limit"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "item_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Item Ids",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "rendered_text": {
+          "title": "Rendered Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "reason",
+        "rendered_text"
+      ],
+      "title": "EditorialDecision",
+      "type": "object"
+    },
+    "Excluded": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "dom_ref": {
+          "$ref": "#/$defs/DomRef"
+        },
+        "reason": {
+          "enum": [
+            "asterisk",
+            "required_notice",
+            "autofilled",
+            "status_indicator",
+            "record_count",
+            "welcome_text",
+            "portal_contact_listing",
+            "navigation",
+            "duplicate",
+            "other"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "rule_or_model": {
+          "enum": [
+            "rule",
+            "model"
+          ],
+          "title": "Rule Or Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "dom_ref",
+        "reason",
+        "rule_or_model"
+      ],
+      "title": "Excluded",
+      "type": "object"
+    },
+    "Firewall": {
+      "additionalProperties": false,
+      "properties": {
+        "writes_blocked": {
+          "default": 0,
+          "title": "Writes Blocked",
+          "type": "integer"
+        },
+        "writes_allowed": {
+          "default": 0,
+          "title": "Writes Allowed",
+          "type": "integer"
+        }
+      },
+      "title": "Firewall",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "question",
+            "field",
+            "contact_block",
+            "table",
+            "upload",
+            "instruction"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "guidance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Guidance"
+        },
+        "field_type": {
+          "enum": [
+            "short_text",
+            "long_text",
+            "number",
+            "currency",
+            "percent",
+            "date",
+            "email",
+            "phone",
+            "url",
+            "address",
+            "dropdown",
+            "radio",
+            "checkbox_group",
+            "single_checkbox",
+            "file_upload",
+            "table",
+            "signature",
+            "contact",
+            "display_only"
+          ],
+          "title": "Field Type",
+          "type": "string"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Required"
+        },
+        "limits": {
+          "items": {
+            "$ref": "#/$defs/Limit"
+          },
+          "title": "Limits",
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "options_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "dom_select",
+                "dom_inputs",
+                "form_definition",
+                "aria_listbox",
+                "pdf_field",
+                "model_read"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Options Source"
+        },
+        "multi_select": {
+          "default": false,
+          "title": "Multi Select",
+          "type": "boolean"
+        },
+        "contact_parts": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Parts"
+        },
+        "table_columns": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Table Columns"
+        },
+        "table_rows": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Table Rows"
+        },
+        "repeatable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repeatable"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "upload_rules": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UploadRules"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dom_ref": {
+          "$ref": "#/$defs/DomRef"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "confidence": {
+          "default": "high",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "hidden_at_capture": {
+          "default": false,
+          "title": "Hidden At Capture",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "item_id",
+        "section_id",
+        "order",
+        "kind",
+        "label",
+        "field_type",
+        "dom_ref"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "Limit": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "enum": [
+            "words",
+            "characters"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "source": {
+          "enum": [
+            "attribute",
+            "validator_config",
+            "counter_text",
+            "label_text",
+            "guidance_text",
+            "pdf_field",
+            "model_read"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        },
+        "conflict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conflict"
+        }
+      },
+      "required": [
+        "unit",
+        "source",
+        "evidence"
+      ],
+      "title": "Limit",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "has_text_box": {
+          "default": false,
+          "title": "Has Text Box",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label",
+        "order"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "Org": {
+      "additionalProperties": false,
+      "properties": {
+        "org_id": {
+          "title": "Org Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "org_id",
+        "name"
+      ],
+      "title": "Org",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "page_id": {
+          "title": "Page Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "visited": {
+          "title": "Visited",
+          "type": "boolean"
+        },
+        "how_reached": {
+          "enum": [
+            "auto",
+            "user_clicked",
+            "not_applicable"
+          ],
+          "title": "How Reached",
+          "type": "string"
+        },
+        "field_census": {
+          "title": "Field Census",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "page_id",
+        "title",
+        "order",
+        "visited",
+        "how_reached",
+        "field_census"
+      ],
+      "title": "Page",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "funder_name": {
+          "title": "Funder Name",
+          "type": "string"
+        },
+        "funder_short_name": {
+          "pattern": "^[A-Za-z0-9]+$",
+          "title": "Funder Short Name",
+          "type": "string"
+        },
+        "opportunity_name": {
+          "title": "Opportunity Name",
+          "type": "string"
+        },
+        "form_kind": {
+          "enum": [
+            "application",
+            "loi",
+            "report",
+            "other"
+          ],
+          "title": "Form Kind",
+          "type": "string"
+        },
+        "portal_vendor": {
+          "enum": [
+            "blackbaud_grantmaking",
+            "foundant_glm",
+            "submittable",
+            "google_forms",
+            "generic_web",
+            "none"
+          ],
+          "title": "Portal Vendor",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "portal_dom",
+            "pdf_fillable",
+            "pdf_flat",
+            "screenshots",
+            "google_form"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "capture_date": {
+          "title": "Capture Date",
+          "type": "string"
+        },
+        "capturing_org": {
+          "$ref": "#/$defs/Org"
+        },
+        "account_holder_org": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Account Holder Org"
+        },
+        "captured_by_user": {
+          "title": "Captured By User",
+          "type": "string"
+        },
+        "access_tier": {
+          "enum": [
+            "public",
+            "private",
+            "never_share"
+          ],
+          "title": "Access Tier",
+          "type": "string"
+        },
+        "tier_reason": {
+          "title": "Tier Reason",
+          "type": "string"
+        },
+        "tool_version": {
+          "title": "Tool Version",
+          "type": "string"
+        },
+        "adapter_name": {
+          "title": "Adapter Name",
+          "type": "string"
+        },
+        "adapter_version": {
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "snapshot_ref": {
+          "title": "Snapshot Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "funder_name",
+        "funder_short_name",
+        "opportunity_name",
+        "form_kind",
+        "portal_vendor",
+        "source_type",
+        "capture_date",
+        "capturing_org",
+        "captured_by_user",
+        "access_tier",
+        "tier_reason",
+        "tool_version",
+        "adapter_name",
+        "adapter_version",
+        "snapshot_ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Repeatable": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "title": "Repeatable",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "section_id": {
+          "title": "Section Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "page_id": {
+          "title": "Page Id",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "parent_section_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Section Id"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Condition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "guidance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Guidance"
+        },
+        "trigger_unknown": {
+          "default": false,
+          "title": "Trigger Unknown",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "section_id",
+        "title",
+        "page_id",
+        "order"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "UploadRules": {
+      "additionalProperties": false,
+      "properties": {
+        "file_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "File Types",
+          "type": "array"
+        },
+        "size_limit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Limit"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        }
+      },
+      "title": "UploadRules",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "census_total": {
+          "default": 0,
+          "title": "Census Total",
+          "type": "integer"
+        },
+        "items_total": {
+          "default": 0,
+          "title": "Items Total",
+          "type": "integer"
+        },
+        "excluded_total": {
+          "default": 0,
+          "title": "Excluded Total",
+          "type": "integer"
+        },
+        "census_mapping": {
+          "items": {
+            "$ref": "#/$defs/CensusEntry"
+          },
+          "title": "Census Mapping",
+          "type": "array"
+        },
+        "unaccounted": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unaccounted",
+          "type": "array"
+        },
+        "pages_found": {
+          "default": 0,
+          "title": "Pages Found",
+          "type": "integer"
+        },
+        "pages_visited": {
+          "default": 0,
+          "title": "Pages Visited",
+          "type": "integer"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "firewall": {
+          "$ref": "#/$defs/Firewall"
+        },
+        "reload_check": {
+          "default": "skipped",
+          "enum": [
+            "unchanged",
+            "changed",
+            "skipped"
+          ],
+          "title": "Reload Check",
+          "type": "string"
+        },
+        "estimated_accuracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Accuracy"
+        },
+        "estimated_accuracy_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Estimated Accuracy Text"
+        }
+      },
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "record_id": {
+      "title": "Record Id",
+      "type": "string"
+    },
+    "form_key": {
+      "title": "Form Key",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/Page"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "excluded": {
+      "items": {
+        "$ref": "#/$defs/Excluded"
+      },
+      "title": "Excluded",
+      "type": "array"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    },
+    "editorial_decisions": {
+      "items": {
+        "$ref": "#/$defs/EditorialDecision"
+      },
+      "title": "Editorial Decisions",
+      "type": "array"
+    },
+    "model_calls": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Model Calls",
+      "type": "array"
+    },
+    "report_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Report Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "record_id",
+    "form_key",
+    "provenance",
+    "pages",
+    "sections",
+    "items"
+  ],
+  "title": "Form record v1.0",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

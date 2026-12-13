@@ -1,0 +1,207 @@
+{
+ "title": "Prairie Valley Community Foundation: 2027 Community Impact Grant",
+ "sections": [
+  {
+   "title": "Organization Information",
+   "condition": null,
+   "items": [
+    {
+     "label": "Primary Contact",
+     "type": "contact",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": [
+      "Name",
+      "Title",
+      "Email",
+      "Phone"
+     ],
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Do you use a fiscal sponsor?",
+     "type": "radio",
+     "limits": [],
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Primary service area",
+     "type": "dropdown",
+     "limits": [],
+     "options": [
+      "DuPage County",
+      "Cook County",
+      "Other, please specify"
+     ],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Describe the other service area",
+     "type": "short_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": {
+      "trigger": "Primary service area",
+      "values": [
+       "Other, please specify"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Project Narrative",
+   "condition": null,
+   "items": [
+    {
+     "label": "Describe the need your project addresses. Include local data where available.",
+     "type": "long_text",
+     "limits": [
+      {
+       "unit": "characters",
+       "max": 2000,
+       "min": null
+      }
+     ],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "How will you measure success?",
+     "type": "long_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Describe your program design. Limit your response to 500 words.",
+     "type": "long_text",
+     "limits": [
+      {
+       "unit": "words",
+       "max": 500,
+       "min": null
+      }
+     ],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Which populations will the project serve? (check all that apply)",
+     "type": "checkbox_group",
+     "limits": [],
+     "options": [
+      "Youth",
+      "Seniors",
+      "Veterans",
+      "Other, please specify"
+     ],
+     "multi": true,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  },
+  {
+   "title": "Fiscal Sponsor Information",
+   "condition": {
+    "trigger": "Do you use a fiscal sponsor?",
+    "values": [
+     "Yes"
+    ]
+   },
+   "items": [
+    {
+     "label": "Fiscal sponsor legal name",
+     "type": "short_text",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  },
+  {
+   "title": "Budget",
+   "condition": null,
+   "items": [
+    {
+     "label": "Amount requested ($)",
+     "type": "currency",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "Project budget",
+     "type": "table",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": [
+      "Requested",
+      "Other sources"
+     ],
+     "condition": null
+    }
+   ]
+  },
+  {
+   "title": "Attachments",
+   "condition": null,
+   "items": [
+    {
+     "label": "Most recent audit PDF only, maximum 10 MB.",
+     "type": "file_upload",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    },
+    {
+     "label": "I certify that the information in this application is accurate.",
+     "type": "single_checkbox",
+     "limits": [],
+     "options": [],
+     "multi": false,
+     "contact_parts": null,
+     "table_columns": null,
+     "condition": null
+    }
+   ]
+  }
+ ]
+}
