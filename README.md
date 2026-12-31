@@ -4,11 +4,11 @@ A professional website for FundingForge, a nonprofit grant consulting service th
 
 ## Website URL
 
-Visit our website at: https://deegs1.github.io/fundingforge/
+Visit our website at: https://fundingforge.co/
 
 ## Website Overview
 
-This website is built using HTML, CSS, and JavaScript and is designed to be hosted on GitHub Pages. It includes the following pages:
+This website is built using HTML and CSS and is designed to be hosted on GitHub Pages. It includes the following pages:
 
 - **Home**: Overview of FundingForge's services and mission
 - **Services**: Detailed information about the four main service offerings
@@ -16,11 +16,8 @@ This website is built using HTML, CSS, and JavaScript and is designed to be host
 
 ## Features
 
-- Responsive design that works on mobile, tablet, and desktop devices
-- Modern, professional aesthetic with a clean layout
-- Contact form for potential clients to reach out
-- Smooth scrolling navigation
-- Mobile-friendly navigation menu
+- Works on phones, tablets, and desktops
+- Contact form that emails inquiries through FormSubmit (see DOCUMENTATION.md)
 
 ## Setup for GitHub Pages
 
@@ -42,10 +39,8 @@ To work on this website locally:
 
 - HTML5
 - CSS3 (with CSS variables and Flexbox/Grid layouts)
-- JavaScript (ES6+)
-- Font Awesome for icons
-- Google Fonts for typography
+- Roboto Slab and Open Sans fonts, stored in `fonts/`
 
 ## Contact
 
-For more information about FundingForge, please contact info@fundingforge.com.
+For more information about FundingForge, please contact diego@fundingforge.co.
