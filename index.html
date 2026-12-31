@@ -75,11 +75,13 @@
                 <p class="lead">Where in Central America do you work, and what do you need funding for? If you already have a grant in mind, include the deadline.</p>
                 <a class="mail" href="mailto:diego@fundingforge.co">diego@fundingforge.co</a>
             </div>
-            <!-- FormSubmit (formsubmit.co) emails each message to the address in "action". -->
-            <form class="panel" id="contact-form" action="https://formsubmit.co/diego@fundingforge.co" method="POST">
-                <input type="hidden" name="_subject" value="New inquiry from fundingforge.co">
-                <input type="hidden" name="_next" value="https://fundingforge.co/thanks.html">
-                <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <!-- Web3Forms (web3forms.com) emails each message to the owner of access_key. The key is meant to be public. -->
+            <form class="panel" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="04bc9e18-5858-4635-bc58-fe9fcbc01869">
+                <input type="hidden" name="from_name" value="FundingForge website">
+                <input type="hidden" name="subject" value="New inquiry from fundingforge.co">
+                <input type="hidden" name="redirect" value="https://fundingforge.co/thanks.html">
+                <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <label>Your name<input id="name" name="name" type="text" autocomplete="name" maxlength="200" required></label>
                 <label>Your email<input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
                 <label class="wide">Organization (optional)<input id="organization" name="organization" type="text" autocomplete="organization" maxlength="200"></label>

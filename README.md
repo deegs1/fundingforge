@@ -17,7 +17,7 @@ This website is built using HTML and CSS and is designed to be hosted on GitHub 
 ## Features
 
 - Works on phones, tablets, and desktops
-- Contact form that emails inquiries through FormSubmit (see DOCUMENTATION.md)
+- Contact form that emails inquiries through Web3Forms (see DOCUMENTATION.md)
 
 ## Setup for GitHub Pages
 
